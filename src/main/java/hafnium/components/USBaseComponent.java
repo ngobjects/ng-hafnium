@@ -1,5 +1,6 @@
 package hafnium.components;
 
+import hafnium.components.look.USTablerLook;
 import is.rebbi.core.util.StringUtilities;
 import ng.appserver.NGContext;
 import ng.appserver.templating.NGComponent;
@@ -52,6 +53,12 @@ public abstract class USBaseComponent extends NGComponent {
 	 * @return Name of component to wrap around content when editing objects.
 	 */
 	public String editLookName() {
-		return application().properties().get( "hafnium.editLookName" );
+		final String editLookName = application().properties().get( "hafnium.editLookName" );
+
+		if( editLookName == null ) {
+			return USTablerLook.class.getSimpleName();
+		}
+
+		return editLookName;
 	}
 }
